@@ -1,3 +1,5 @@
+// Duplicated for type checking in TypeScript
+
 export type WkPageType =
   | 'itemPage'
   | 'lesson'
