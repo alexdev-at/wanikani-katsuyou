@@ -1,6 +1,6 @@
 {
   "name": "wanikani-katsuyou",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "description": "Built-in conjugation tables for verbs, adjectives, and する-verbs on WaniKani.",

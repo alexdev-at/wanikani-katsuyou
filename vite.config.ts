@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import monkey from 'vite-plugin-monkey';
+import pkg from './package.json';
 
 export default defineConfig({
   plugins: [
@@ -7,12 +8,11 @@ export default defineConfig({
       entry: 'src/main.ts',
       userscript: {
         name: 'WaniKani Katsuyou',
-        namespace: 'https://github.com/your-username/wanikani-katsuyou',
-        version: '0.1.0',
-        description:
-          'Built-in conjugation tables for verbs, adjectives, and する-verbs on WaniKani.',
+        namespace: 'https://github.com/alexdev-at/wanikani-katsuyou',
+        version: pkg.version,
+        description: pkg.description,
         author: 'Alexander Kiefer',
-        license: 'AGPL-3.0-only',
+        license: pkg.license,
         match: ['https://www.wanikani.com/*'],
         require: [
           'https://greasyfork.org/scripts/430565-wanikani-item-info-injector/code/WaniKani%20Item%20Info%20Injector.user.js',
