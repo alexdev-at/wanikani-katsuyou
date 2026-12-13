@@ -15,7 +15,7 @@ export default defineConfig({
         license: pkg.license,
         match: ['https://www.wanikani.com/*'],
         require: [
-          'https://greasyfork.org/scripts/430565-wanikani-item-info-injector/code/WaniKani%20Item%20Info%20Injector.user.js',
+          'https://update.greasyfork.org/scripts/430565/1998548/WaniKani%20Item%20Info%20Injector.user.js',
         ],
         grant: 'none',
       },
