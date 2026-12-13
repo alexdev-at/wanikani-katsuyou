@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.2](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.1.1...wanikani-katsuyou-v0.1.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **engine:** complete zuru support and add independent noun support ([68b779c](https://github.com/alexdev-at/wanikani-katsuyou/commit/68b779c3e9f5d703cecf03b6a75bb611aca394c1))
+* **engine:** fix single kanji verbal noun potential form and honorofic desire edge cases ([fe96deb](https://github.com/alexdev-at/wanikani-katsuyou/commit/fe96deb0e40651b4dea94f43e726d8733c22b970))
+* **engine:** uniformly return empty array for invalid inputs ([476d3f7](https://github.com/alexdev-at/wanikani-katsuyou/commit/476d3f76b93b194d11cb706197f34eebc1cf202d))
+
 ## [0.1.1](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.1.0...wanikani-katsuyou-v0.1.1) (2026-12-13)
 
 
