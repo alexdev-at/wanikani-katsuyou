@@ -1,0 +1,74 @@
+.wk-katsuyou-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-tight, 12px);
+  color: inherit;
+  text-shadow: none;
+}
+
+.wk-katsuyou {
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  border-color: color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: var(--border-radius-normal, 8px);
+  overflow: hidden;
+  font-family: var(--font-family-default, sans-serif);
+  background: transparent;
+  color: inherit;
+}
+
+.wk-katsuyou__summary {
+  display: list-item;
+  cursor: pointer;
+  padding: var(--spacing-xtight, 8px) var(--spacing-tight, 12px);
+  font-weight: 600;
+  font-size: 0.95em;
+  color: inherit;
+  background-color: rgba(128, 128, 128, 0.1);
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
+  user-select: none;
+}
+
+.wk-katsuyou__summary:hover {
+  background-color: rgba(128, 128, 128, 0.16);
+  background-color: color-mix(in srgb, currentColor 11%, transparent);
+}
+
+.wk-katsuyou__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  background: transparent;
+  color: inherit;
+}
+
+.wk-katsuyou__table th,
+.wk-katsuyou__table td {
+  padding: var(--spacing-xtight, 8px) var(--spacing-tight, 12px);
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  border-top: 1px solid rgba(128, 128, 128, 0.22);
+  border-top-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.wk-katsuyou__table thead th {
+  font-weight: 600;
+  font-size: 0.85em;
+  opacity: 0.75;
+  background-color: rgba(128, 128, 128, 0.05);
+  background-color: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.wk-katsuyou__table tbody th {
+  font-weight: 500;
+  width: 30%;
+}
+
+.wk-katsuyou__table tbody tr:nth-child(even) {
+  background-color: rgba(128, 128, 128, 0.06);
+  background-color: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.wk-katsuyou__empty {
+  opacity: 0.4;
+}
