@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.1.0...wanikani-katsuyou-v0.1.1) (2026-12-13)
+
+
+### Miscellaneous Chores
+
+* release 0.1.1 ([e777ed4](https://github.com/alexdev-at/wanikani-katsuyou/commit/e777ed4dc55ca452b840fc85e910c058dbe73534))
+
 ## 0.1.0 (2026-12-13)
 
 
