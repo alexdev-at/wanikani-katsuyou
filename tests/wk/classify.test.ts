@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest';
+import { WordClass } from '../../src/engine/types';
+import { classify } from '../../src/wk/classify';
+
+describe('classify', () => {
+  it('classifies 来る and くる without godan/ichidan tags', () => {
+    expect(classify('来る', ['Intransitive Verb'])).toEqual([
+      WordClass.IrregularVerb,
+    ]);
+    expect(classify('くる', ['Intransitive Verb'])).toEqual([
+      WordClass.IrregularVerb,
+    ]);
+  });
+
+  it('keeps 出来る as ichidan rather than 来る', () => {
+    expect(classify('出来る', ['Intransitive Verb', 'Ichidan Verb'])).toEqual([
+      WordClass.IchidanVerb,
+    ]);
+  });
+
+  it('routes ある to irregular even if tagged godan verb', () => {
+    expect(classify('ある', ['Intransitive Verb', 'Godan Verb'])).toEqual([
+      WordClass.IrregularVerb,
+    ]);
+  });
+
+  it('guards invalid endings for ichidan verbs and i-adjectives', () => {
+    expect(classify('食べる', ['Ichidan Verb'])).toEqual([
+      WordClass.IchidanVerb,
+    ]);
+    expect(classify('食べるな', ['Ichidan Verb'])).toEqual([]);
+    expect(classify('大きい', ['い Adjective'])).toEqual([WordClass.IAdjective]);
+    expect(classify('静か', ['い Adjective'])).toEqual([]);
+  });
+});
