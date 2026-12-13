@@ -38,7 +38,4 @@ jobs:
       - run: npm run build
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG="${{ needs.release-please.outputs.tag_name }}"
-          gh release upload "$TAG" dist/wanikani-katsuyou.user.js --clobber
-          gh release edit "$TAG" --draft=false
+        run: gh release upload "${{ needs.release-please.outputs.tag_name }}" dist/wanikani-katsuyou.user.js --clobber
