@@ -1,10 +1,19 @@
-import './ui/styles.css';
+import styles from './ui/styles.css?inline';
 import { Engine, WordClass } from './engine/engine';
 import { renderTable } from './ui/renderTable';
 import { classify } from './wk/classify';
 import type { WkItemInfoState } from './wk/wkItemInfo';
 
+const STYLE_ID = 'wk-katsuyou-styles';
 const engine = new Engine();
+
+function ensureStyles(): void {
+  if (document.getElementById(STYLE_ID)) return;
+  const style = document.createElement('style');
+  style.id = STYLE_ID;
+  style.textContent = styles;
+  document.head.appendChild(style);
+}
 
 function createWkIcon(name: string): Element {
   const template = document.createElement('template');
@@ -44,6 +53,7 @@ function createFuriganaToggle(container: HTMLElement): HTMLButtonElement {
 }
 
 function renderConjugations(state: WkItemInfoState): HTMLElement | null {
+  ensureStyles();
   const word = state.characters;
   if (!word || !state.partOfSpeech) return null;
 
@@ -104,6 +114,7 @@ function init(): void {
     return;
   }
 
+  ensureStyles();
   wkItemInfo
     .on('itemPage,lesson,lessonQuiz,review,extraStudy')
     .forType('vocabulary,kanaVocabulary')

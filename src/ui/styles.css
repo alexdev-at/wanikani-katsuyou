@@ -14,7 +14,7 @@
   line-height: 1.9;
 }
 
-.wk-katsuyou__toggle {
+.wk-katsuyou-group .wk-katsuyou__toggle {
   width: auto;
   align-self: flex-start;
 }
