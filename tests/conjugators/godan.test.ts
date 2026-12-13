@@ -151,4 +151,10 @@ describe('GodanVerbConjugator', () => {
       formal: null,
     });
   });
+
+  it('returns empty array for blank or invalid endings', () => {
+    expect(conjugator.conjugate('')).toEqual([]);
+    expect(conjugator.conjugate('く')).toEqual([]);
+    expect(conjugator.conjugate('静か')).toEqual([]);
+  });
 });

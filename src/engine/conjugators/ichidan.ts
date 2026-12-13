@@ -2,9 +2,12 @@ import { type Conjugation, ConjugationForm, type Conjugator } from '../types';
 
 export class IchidanVerbConjugator implements Conjugator {
   conjugate(word: string): Conjugation[] {
-    const stem = word.slice(0, -1);
-    const isKureru = word === 'くれる' || word === '呉れる';
-    const isDekiru = word === 'できる' || word === '出来る';
+    const trimmed = word.trim();
+    if (trimmed.length < 2 || !trimmed.endsWith('る')) return [];
+
+    const stem = trimmed.slice(0, -1);
+    const isKureru = trimmed === 'くれる' || trimmed === '呉れる';
+    const isDekiru = trimmed === 'できる' || trimmed === '出来る';
 
     return [
       { form: ConjugationForm.NonPast, plain: `${stem}る`, formal: `${stem}ます` },
@@ -23,7 +26,7 @@ export class IchidanVerbConjugator implements Conjugator {
       { form: ConjugationForm.CausativePassive, plain: `${stem}させられる`, formal: `${stem}させられます` },
       { form: ConjugationForm.Volitional, plain: `${stem}よう`, formal: `${stem}ましょう` },
       { form: ConjugationForm.Imperative, plain: isKureru ? stem : `${stem}ろ`, formal: null },
-      { form: ConjugationForm.Prohibitive, plain: `${word}な`, formal: null },
+      { form: ConjugationForm.Prohibitive, plain: `${trimmed}な`, formal: null },
       { form: ConjugationForm.Provisional, plain: `${stem}れば`, formal: null },
       { form: ConjugationForm.Conditional, plain: `${stem}たら`, formal: null },
       { form: ConjugationForm.Desire, plain: `${stem}たい`, formal: `${stem}たいです` },

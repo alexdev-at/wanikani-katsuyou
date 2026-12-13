@@ -33,20 +33,23 @@ const HONORIFIC_ARU_VERBS = new Set([
 
 export class GodanVerbConjugator implements Conjugator {
   conjugate(word: string): Conjugation[] {
-    const base = word.slice(0, -1);
-    const last = word.slice(-1);
+    const trimmed = word.trim();
+    if (trimmed.length < 2) return [];
+
+    const base = trimmed.slice(0, -1);
+    const last = trimmed.slice(-1);
     const forms = GODAN_TABLE[last];
     if (!forms) return [];
 
     const isIku =
-      word === '行く' ||
-      word.endsWith('行く') ||
-      word === 'いく' ||
-      word.endsWith('ていく') ||
-      word.endsWith('でいく');
-    const isTou = TOU_VERBS.has(word);
-    const isHonorific = HONORIFIC_ARU_VERBS.has(word);
-    const isGozaru = word === 'ござる';
+      trimmed === '行く' ||
+      trimmed.endsWith('行く') ||
+      trimmed === 'いく' ||
+      trimmed.endsWith('ていく') ||
+      trimmed.endsWith('でいく');
+    const isTou = TOU_VERBS.has(trimmed);
+    const isHonorific = HONORIFIC_ARU_VERBS.has(trimmed);
+    const isGozaru = trimmed === 'ござる';
 
     const te = isIku ? 'って' : isTou ? 'うて' : forms.te;
     const ta = isIku ? 'った' : isTou ? 'うた' : forms.ta;
@@ -58,7 +61,7 @@ export class GodanVerbConjugator implements Conjugator {
         : `${base}${forms.e}`;
 
     return [
-      { form: ConjugationForm.NonPast, plain: word, formal: `${base}${politeStem}ます` },
+      { form: ConjugationForm.NonPast, plain: trimmed, formal: `${base}${politeStem}ます` },
       { form: ConjugationForm.Negative, plain: `${base}${forms.a}ない`, formal: `${base}${politeStem}ません` },
       { form: ConjugationForm.Past, plain: `${base}${ta}`, formal: `${base}${politeStem}ました` },
       { form: ConjugationForm.PastNegative, plain: `${base}${forms.a}なかった`, formal: `${base}${politeStem}ませんでした` },
@@ -90,7 +93,7 @@ export class GodanVerbConjugator implements Conjugator {
         formal: isGozaru ? null : `${base}${politeStem}ましょう`,
       },
       { form: ConjugationForm.Imperative, plain: imperative, formal: null },
-      { form: ConjugationForm.Prohibitive, plain: isGozaru ? null : `${word}な`, formal: null },
+      { form: ConjugationForm.Prohibitive, plain: isGozaru ? null : `${trimmed}な`, formal: null },
       { form: ConjugationForm.Provisional, plain: `${base}${forms.e}ば`, formal: null },
       { form: ConjugationForm.Conditional, plain: `${base}${ta}ら`, formal: null },
       {

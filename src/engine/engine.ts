@@ -21,6 +21,8 @@ export class Engine {
   };
 
   conjugate(word: string, wordClass: WordClass): Conjugation[] {
-    return this.conjugators[wordClass].conjugate(word);
+    const trimmed = word.trim();
+    if (!trimmed) return [];
+    return this.conjugators[wordClass].conjugate(trimmed);
   }
 }

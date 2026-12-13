@@ -2,13 +2,16 @@ import { type Conjugation, ConjugationForm, type Conjugator } from '../types';
 
 export class IAdjectiveConjugator implements Conjugator {
   conjugate(word: string): Conjugation[] {
+    const trimmed = word.trim();
+    if (trimmed.length < 2 || !trimmed.endsWith('い')) return [];
+
     const stem =
-      word.endsWith('いい') && word !== 'かわいい'
-        ? `${word.slice(0, -2)}よ`
-        : word.slice(0, -1);
+      trimmed.endsWith('いい') && trimmed !== 'かわいい'
+        ? `${trimmed.slice(0, -2)}よ`
+        : trimmed.slice(0, -1);
 
     return [
-      { form: ConjugationForm.NonPast, plain: word, formal: `${word}です` },
+      { form: ConjugationForm.NonPast, plain: trimmed, formal: `${trimmed}です` },
       { form: ConjugationForm.Negative, plain: `${stem}くない`, formal: `${stem}くないです` },
       { form: ConjugationForm.Past, plain: `${stem}かった`, formal: `${stem}かったです` },
       { form: ConjugationForm.PastNegative, plain: `${stem}くなかった`, formal: `${stem}くなかったです` },

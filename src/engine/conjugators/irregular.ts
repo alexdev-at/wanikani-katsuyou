@@ -2,25 +2,28 @@ import { type Conjugation, ConjugationForm, type Conjugator } from '../types';
 
 export class IrregularVerbConjugator implements Conjugator {
   conjugate(word: string): Conjugation[] {
-    if (word === 'ある' || word === '有る' || word === '在る') {
-      return this.conjugateAru(word);
+    const trimmed = word.trim();
+    if (!trimmed) return [];
+
+    if (trimmed === 'ある' || trimmed === '有る' || trimmed === '在る') {
+      return this.conjugateAru(trimmed);
     }
 
     if (
-      word.endsWith('来る') ||
-      word === 'くる' ||
-      word.endsWith('てくる') ||
-      word.endsWith('でくる')
+      trimmed.endsWith('来る') ||
+      trimmed === 'くる' ||
+      trimmed.endsWith('てくる') ||
+      trimmed.endsWith('でくる')
     ) {
-      return this.conjugateKuru(word);
+      return this.conjugateKuru(trimmed);
     }
 
-    if (word.endsWith('ずる')) {
-      return this.conjugateZuru(word.slice(0, -2));
+    if (trimmed.endsWith('ずる') && trimmed.length > 2) {
+      return this.conjugateZuru(trimmed.slice(0, -2));
     }
 
-    const hasSuruSuffix = word.endsWith('する');
-    const prefix = hasSuruSuffix ? word.slice(0, -2) : word;
+    const hasSuruSuffix = trimmed.endsWith('する');
+    const prefix = hasSuruSuffix ? trimmed.slice(0, -2) : trimmed;
     return this.conjugateSuru(prefix, hasSuruSuffix);
   }
 

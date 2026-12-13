@@ -17,4 +17,9 @@ describe('NoAdjectiveConjugator', () => {
       { form: ConjugationForm.Modifier, plain: '普通の', formal: null },
     ]);
   });
+
+  it('returns empty array for blank input', () => {
+    expect(conjugator.conjugate('')).toEqual([]);
+    expect(conjugator.conjugate('   ')).toEqual([]);
+  });
 });

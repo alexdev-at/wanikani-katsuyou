@@ -3,9 +3,12 @@ import { NounConjugator } from './noun';
 
 export class NoAdjectiveConjugator extends NounConjugator {
   override conjugate(word: string): Conjugation[] {
+    const trimmed = word.trim();
+    if (!trimmed) return [];
+
     return [
-      ...super.conjugate(word),
-      { form: ConjugationForm.Modifier, plain: `${word}の`, formal: null },
+      ...super.conjugate(trimmed),
+      { form: ConjugationForm.Modifier, plain: `${trimmed}の`, formal: null },
     ];
   }
 }

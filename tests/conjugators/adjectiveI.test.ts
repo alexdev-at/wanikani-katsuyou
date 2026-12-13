@@ -86,4 +86,10 @@ describe('IAdjectiveConjugator', () => {
       formal: '可愛くないです',
     });
   });
+
+  it('returns empty array for blank or invalid endings', () => {
+    expect(conjugator.conjugate('')).toEqual([]);
+    expect(conjugator.conjugate('い')).toEqual([]);
+    expect(conjugator.conjugate('静か')).toEqual([]);
+  });
 });

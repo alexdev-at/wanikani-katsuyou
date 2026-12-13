@@ -143,4 +143,9 @@ describe('IrregularVerbConjugator', () => {
       formal: null,
     });
   });
+
+  it('returns empty array for blank input', () => {
+    expect(conjugator.conjugate('')).toEqual([]);
+    expect(conjugator.conjugate('   ')).toEqual([]);
+  });
 });

@@ -16,4 +16,9 @@ describe('NounConjugator', () => {
       { form: ConjugationForm.Conditional, plain: '犬なら', formal: null },
     ]);
   });
+
+  it('returns empty array for blank input', () => {
+    expect(conjugator.conjugate('')).toEqual([]);
+    expect(conjugator.conjugate('   ')).toEqual([]);
+  });
 });

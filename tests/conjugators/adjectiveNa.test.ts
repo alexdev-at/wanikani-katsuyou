@@ -32,4 +32,9 @@ describe('NaAdjectiveConjugator', () => {
       { form: ConjugationForm.Adverbial, plain: '嫌いに', formal: null },
     ]);
   });
+
+  it('returns empty array for blank input', () => {
+    expect(conjugator.conjugate('')).toEqual([]);
+    expect(conjugator.conjugate('   ')).toEqual([]);
+  });
 });
