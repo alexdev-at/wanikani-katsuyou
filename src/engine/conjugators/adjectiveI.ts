@@ -13,6 +13,7 @@ export class IAdjectiveConjugator implements Conjugator {
       { form: ConjugationForm.Past, plain: `${stem}かった`, formal: `${stem}かったです` },
       { form: ConjugationForm.PastNegative, plain: `${stem}くなかった`, formal: `${stem}くなかったです` },
       { form: ConjugationForm.Te, plain: `${stem}くて`, formal: null },
+      { form: ConjugationForm.NegativeTe, plain: `${stem}くなくて`, formal: null },
       { form: ConjugationForm.Provisional, plain: `${stem}ければ`, formal: null },
       { form: ConjugationForm.Conditional, plain: `${stem}かったら`, formal: null },
       { form: ConjugationForm.Adverbial, plain: `${stem}く`, formal: null },

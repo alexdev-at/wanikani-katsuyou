@@ -12,6 +12,7 @@ describe('NounConjugator', () => {
       { form: ConjugationForm.Past, plain: '犬だった', formal: '犬でした' },
       { form: ConjugationForm.PastNegative, plain: '犬じゃなかった', formal: '犬ではありませんでした' },
       { form: ConjugationForm.Te, plain: '犬で', formal: null },
+      { form: ConjugationForm.NegativeTe, plain: '犬じゃなくて', formal: null },
       { form: ConjugationForm.Conditional, plain: '犬なら', formal: null },
     ]);
   });

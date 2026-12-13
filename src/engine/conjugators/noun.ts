@@ -8,6 +8,7 @@ export class NounConjugator implements Conjugator {
       { form: ConjugationForm.Past, plain: `${word}だった`, formal: `${word}でした` },
       { form: ConjugationForm.PastNegative, plain: `${word}じゃなかった`, formal: `${word}ではありませんでした` },
       { form: ConjugationForm.Te, plain: `${word}で`, formal: null },
+      { form: ConjugationForm.NegativeTe, plain: `${word}じゃなくて`, formal: null },
       { form: ConjugationForm.Conditional, plain: `${word}なら`, formal: null },
     ];
   }

@@ -12,6 +12,7 @@ describe('NoAdjectiveConjugator', () => {
       { form: ConjugationForm.Past, plain: '普通だった', formal: '普通でした' },
       { form: ConjugationForm.PastNegative, plain: '普通じゃなかった', formal: '普通ではありませんでした' },
       { form: ConjugationForm.Te, plain: '普通で', formal: null },
+      { form: ConjugationForm.NegativeTe, plain: '普通じゃなくて', formal: null },
       { form: ConjugationForm.Conditional, plain: '普通なら', formal: null },
       { form: ConjugationForm.Modifier, plain: '普通の', formal: null },
     ]);
