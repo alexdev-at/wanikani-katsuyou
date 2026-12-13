@@ -6,6 +6,19 @@
   text-shadow: none;
 }
 
+.wk-katsuyou-group[data-furigana='false'] rt {
+  display: none;
+}
+
+.wk-katsuyou-group[data-furigana='true'] .wk-katsuyou__table td {
+  line-height: 1.9;
+}
+
+.wk-katsuyou__toggle {
+  width: auto;
+  align-self: flex-start;
+}
+
 .wk-katsuyou {
   border: 1px solid rgba(128, 128, 128, 0.28);
   border-color: color-mix(in srgb, currentColor 20%, transparent);
@@ -67,6 +80,16 @@
 .wk-katsuyou__table tbody tr:nth-child(even) {
   background-color: rgba(128, 128, 128, 0.06);
   background-color: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.wk-katsuyou__table ruby {
+  ruby-align: center;
+}
+
+.wk-katsuyou__table rt {
+  font-size: 0.6em;
+  font-weight: 400;
+  opacity: 0.78;
 }
 
 .wk-katsuyou__empty {

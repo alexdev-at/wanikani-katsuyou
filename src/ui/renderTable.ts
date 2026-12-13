@@ -1,13 +1,17 @@
 import type { Conjugation, WordClass } from '../engine/types';
+import { renderFurigana } from './furigana';
 
-function createValueCell(value: string | null): HTMLTableCellElement {
+function createValueCell(
+  value: string | null,
+  reading: string | null,
+): HTMLTableCellElement {
   const td = document.createElement('td');
   if (value === null) {
     td.textContent = '—';
     td.className = 'wk-katsuyou__empty';
   } else {
-    td.textContent = value;
     td.lang = 'ja';
+    td.appendChild(renderFurigana(value, reading));
   }
   return td;
 }
@@ -16,6 +20,7 @@ export function renderTable(
   wordClass: WordClass,
   conjugations: Conjugation[],
   open = true,
+  readingConjugations?: Conjugation[],
 ): HTMLElement {
   const details = document.createElement('details');
   details.className = 'wk-katsuyou';
@@ -41,7 +46,11 @@ export function renderTable(
   table.appendChild(thead);
 
   const tbody = document.createElement('tbody');
-  for (const row of conjugations) {
+  for (let i = 0; i < conjugations.length; i++) {
+    const row = conjugations[i];
+    if (!row) continue;
+    const readingRow = readingConjugations?.[i];
+
     const tr = document.createElement('tr');
 
     const formCell = document.createElement('th');
@@ -49,8 +58,8 @@ export function renderTable(
     formCell.textContent = row.form;
     tr.appendChild(formCell);
 
-    tr.appendChild(createValueCell(row.plain));
-    tr.appendChild(createValueCell(row.formal));
+    tr.appendChild(createValueCell(row.plain, readingRow?.plain ?? null));
+    tr.appendChild(createValueCell(row.formal, readingRow?.formal ?? null));
     tbody.appendChild(tr);
   }
   table.appendChild(tbody);
