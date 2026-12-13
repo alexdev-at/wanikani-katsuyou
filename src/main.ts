@@ -81,9 +81,23 @@ function renderConjugations(state: WkItemInfoState): HTMLElement | null {
 
   for (const wordClass of classes) {
     const conjugations = engine.conjugate(word, wordClass);
-    const readingConjugations = hasFurigana && primaryReading
-      ? engine.conjugate(primaryReading, wordClass)
-      : undefined;
+    const readingConjugations =
+      hasFurigana && primaryReading
+        ? wordClass === WordClass.IrregularVerb &&
+          word.endsWith('する') &&
+          word.length === 3 &&
+          primaryReading.endsWith('する')
+          ? conjugations.map((row) => ({
+              form: row.form,
+              plain: row.plain
+                ? `${primaryReading.slice(0, -2)}${row.plain.slice(1)}`
+                : null,
+              formal: row.formal
+                ? `${primaryReading.slice(0, -2)}${row.formal.slice(1)}`
+                : null,
+            }))
+          : engine.conjugate(primaryReading, wordClass)
+        : undefined;
     container.appendChild(
       renderTable(wordClass, conjugations, openByDefault, readingConjugations),
     );
