@@ -6,7 +6,7 @@ export class IAdjectiveConjugator implements Conjugator {
     if (trimmed.length < 2 || !trimmed.endsWith('い')) return [];
 
     const stem =
-      trimmed.endsWith('いい') && trimmed !== 'かわいい'
+      trimmed.endsWith('いい') && !trimmed.endsWith('かわいい')
         ? `${trimmed.slice(0, -2)}よ`
         : trimmed.slice(0, -1);
 

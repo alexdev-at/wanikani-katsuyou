@@ -85,6 +85,12 @@ describe('IAdjectiveConjugator', () => {
       plain: '可愛くない',
       formal: '可愛くないです',
     });
+
+    expect(conjugator.conjugate('大人かわいい')).toContainEqual({
+      form: ConjugationForm.Negative,
+      plain: '大人かわいくない',
+      formal: '大人かわいくないです',
+    });
   });
 
   it('returns empty array for blank or invalid endings', () => {

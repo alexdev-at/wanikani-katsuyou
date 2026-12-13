@@ -8,7 +8,8 @@ const POS_MAP: Record<string, WordClass> = {
   'い adjective': WordClass.IAdjective,
   'な adjective': WordClass.NaAdjective,
   'の adjective': WordClass.NoAdjective,
-  noun: WordClass.Noun,
+  'noun': WordClass.Noun,
+  'independent noun': WordClass.Noun,
 };
 
 export function classify(word: string, partOfSpeech: string[]): WordClass[] {
@@ -20,15 +21,23 @@ export function classify(word: string, partOfSpeech: string[]): WordClass[] {
     if (mapped !== undefined) classes.add(mapped);
   }
 
+  const hasTrueVerb = pos.some(
+    (p) => p !== 'verbal noun' && p.includes('verb'),
+  );
+  const hasExplicitVerbClass =
+    pos.includes('godan verb') || pos.includes('ichidan verb');
+
   if (word === 'ある' || word === '有る' || word === '在る') {
     classes.delete(WordClass.GodanVerb);
     classes.add(WordClass.IrregularVerb);
   } else if (
     (word.endsWith('来る') && word !== '出来る') ||
-    (word === 'くる' &&
-      !pos.includes('godan verb') &&
-      !pos.includes('ichidan verb') &&
-      pos.some((p) => p.includes('verb')))
+    (hasTrueVerb &&
+      !hasExplicitVerbClass &&
+      (word === 'くる' ||
+        word.endsWith('てくる') ||
+        word.endsWith('でくる') ||
+        (word.endsWith('ずる') && word.length > 2)))
   ) {
     classes.add(WordClass.IrregularVerb);
   }

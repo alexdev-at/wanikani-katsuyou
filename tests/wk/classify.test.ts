@@ -3,12 +3,26 @@ import { WordClass } from '../../src/engine/types';
 import { classify } from '../../src/wk/classify';
 
 describe('classify', () => {
-  it('classifies 来る and くる without godan/ichidan tags', () => {
+  it('classifies 来る, くる, てくる, and ずる verbs without godan/ichidan tags', () => {
     expect(classify('来る', ['Intransitive Verb'])).toEqual([
       WordClass.IrregularVerb,
     ]);
     expect(classify('くる', ['Intransitive Verb'])).toEqual([
       WordClass.IrregularVerb,
+    ]);
+    expect(classify('もってくる', ['Transitive Verb'])).toEqual([
+      WordClass.IrregularVerb,
+    ]);
+    expect(classify('応ずる', ['Intransitive Verb'])).toEqual([
+      WordClass.IrregularVerb,
+    ]);
+  });
+
+  it('classifies independent nouns', () => {
+    expect(classify('恋', ['Independent Noun'])).toEqual([WordClass.Noun]);
+    expect(classify('得', ['な Adjective', 'Independent Noun'])).toEqual([
+      WordClass.NaAdjective,
+      WordClass.Noun,
     ]);
   });
 
