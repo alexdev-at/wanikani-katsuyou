@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Built-in conjugation tables for verbs, adjectives, and する-verbs on WaniKani.",
+  "description": "Built-in conjugation tables for WaniKani.",
   "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "vite",
