@@ -135,6 +135,16 @@ describe('GodanVerbConjugator', () => {
       plain: 'ござる',
       formal: 'ございます',
     });
+    expect(conjugator.conjugate('くださる')).toContainEqual({
+      form: ConjugationForm.Desire,
+      plain: null,
+      formal: null,
+    });
+    expect(conjugator.conjugate('いらっしゃる')).toContainEqual({
+      form: ConjugationForm.Desire,
+      plain: null,
+      formal: null,
+    });
     expect(conjugator.conjugate('ござる')).toContainEqual({
       form: ConjugationForm.Imperative,
       plain: null,

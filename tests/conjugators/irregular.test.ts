@@ -46,6 +46,16 @@ describe('IrregularVerbConjugator', () => {
       plain: '達せられる',
       formal: '達せられます',
     });
+    expect(conjugator.conjugate('旅')).toContainEqual({
+      form: ConjugationForm.Potential,
+      plain: '旅できる',
+      formal: '旅できます',
+    });
+    expect(conjugator.conjugate('損')).toContainEqual({
+      form: ConjugationForm.Potential,
+      plain: '損できる',
+      formal: '損できます',
+    });
   });
 
   it('conjugates 来る, くる, and 来る compounds', () => {

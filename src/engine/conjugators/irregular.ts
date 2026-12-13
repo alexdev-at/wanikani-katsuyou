@@ -19,18 +19,19 @@ export class IrregularVerbConjugator implements Conjugator {
       return this.conjugateZuru(word.slice(0, -2));
     }
 
-    const prefix = word.endsWith('する') ? word.slice(0, -2) : word;
-    return this.conjugateSuru(prefix);
+    const hasSuruSuffix = word.endsWith('する');
+    const prefix = hasSuruSuffix ? word.slice(0, -2) : word;
+    return this.conjugateSuru(prefix, hasSuruSuffix);
   }
 
-  private conjugateSuru(prefix: string): Conjugation[] {
-    const isSingleChar = prefix.length === 1;
-    const potentialPlain = isSingleChar
+  private conjugateSuru(prefix: string, hasSuruSuffix: boolean): Conjugation[] {
+    const isSingleCharSuru = hasSuruSuffix && prefix.length === 1;
+    const potentialPlain = isSingleCharSuru
       ? prefix === '愛'
         ? `${prefix}せる`
         : `${prefix}せられる`
       : `${prefix}できる`;
-    const potentialFormal = isSingleChar
+    const potentialFormal = isSingleCharSuru
       ? prefix === '愛'
         ? `${prefix}せます`
         : `${prefix}せられます`

@@ -95,8 +95,8 @@ export class GodanVerbConjugator implements Conjugator {
       { form: ConjugationForm.Conditional, plain: `${base}${ta}ら`, formal: null },
       {
         form: ConjugationForm.Desire,
-        plain: isGozaru ? null : `${base}${politeStem}たい`,
-        formal: isGozaru ? null : `${base}${politeStem}たいです`,
+        plain: isHonorific ? null : `${base}${politeStem}たい`,
+        formal: isHonorific ? null : `${base}${politeStem}たいです`,
       },
     ];
   }
