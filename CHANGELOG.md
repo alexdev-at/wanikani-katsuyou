@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.1.2...wanikani-katsuyou-v0.1.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ui:** ensure injected style on multi-navigation ([ce1238a](https://github.com/alexdev-at/wanikani-katsuyou/commit/ce1238aa58d2e1ee9042ce9842dc5582f2c23a38))
+
 ## [0.1.2](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.1.1...wanikani-katsuyou-v0.1.2) (2026-12-13)
 
 
