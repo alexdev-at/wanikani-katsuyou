@@ -35,6 +35,7 @@ function createMockWkof(loaded: Record<string, unknown> = {}) {
   }
 
   const mock = {
+    on_pageload: vi.fn((_patterns: string, handler: () => void) => handler()),
     include: vi.fn(),
     ready: vi.fn(async () => {}),
     Menu: {

@@ -1,5 +1,6 @@
 import { WordClass } from '../engine/types';
 import type { WkPageType } from './wkItemInfo';
+import type { WkofCheckboxItem } from './wkof';
 
 const SCRIPT_ID = 'wanikani_katsuyou';
 const SCRIPT_TITLE = 'WaniKani Katsuyou';
@@ -23,25 +24,19 @@ export interface Settings {
   enabledWordTypes: EnabledWordTypes;
 }
 
-const WORD_CLASS_KEY: Record<WordClass, WordTypeKey> = {
-  [WordClass.IchidanVerb]: 'ichidanVerb',
-  [WordClass.GodanVerb]: 'godanVerb',
-  [WordClass.IrregularVerb]: 'irregularVerb',
-  [WordClass.IAdjective]: 'iAdjective',
-  [WordClass.NaAdjective]: 'naAdjective',
-  [WordClass.NoAdjective]: 'noAdjective',
-  [WordClass.Noun]: 'noun',
-};
-
-const WORD_TYPE_KEYS: WordTypeKey[] = [
-  'ichidanVerb',
-  'godanVerb',
-  'irregularVerb',
-  'iAdjective',
-  'naAdjective',
-  'noAdjective',
-  'noun',
+const WORD_TYPES: Array<[WordTypeKey, WordClass]> = [
+  ['ichidanVerb', WordClass.IchidanVerb],
+  ['godanVerb', WordClass.GodanVerb],
+  ['irregularVerb', WordClass.IrregularVerb],
+  ['iAdjective', WordClass.IAdjective],
+  ['naAdjective', WordClass.NaAdjective],
+  ['noAdjective', WordClass.NoAdjective],
+  ['noun', WordClass.Noun],
 ];
+
+const WORD_CLASS_KEY = Object.fromEntries(
+  WORD_TYPES.map(([key, wordClass]) => [wordClass, key]),
+) as Record<WordClass, WordTypeKey>;
 
 export const DEFAULT_SETTINGS: Settings = {
   showFuriganaByDefault: false,
@@ -69,51 +64,39 @@ function cloneDefaults(): Settings {
 let currentSettings: Settings = cloneDefaults();
 let menuListenerAttached = false;
 
-function normalizeEnabledWordTypes(
-  raw?: Partial<EnabledWordTypes>,
-): EnabledWordTypes {
-  const result = { ...DEFAULT_SETTINGS.enabledWordTypes };
-  for (const key of WORD_TYPE_KEYS) {
-    if (typeof raw?.[key] === 'boolean') {
-      result[key] = raw[key];
-    }
-  }
-  return result;
+function bool(value: unknown, fallback: boolean): boolean {
+  return typeof value === 'boolean' ? value : fallback;
 }
 
 function normalizeSettings(raw?: Partial<Settings>): Settings {
+  const enabledWordTypes = { ...DEFAULT_SETTINGS.enabledWordTypes };
+  for (const [key] of WORD_TYPES) {
+    enabledWordTypes[key] = bool(
+      raw?.enabledWordTypes?.[key],
+      DEFAULT_SETTINGS.enabledWordTypes[key],
+    );
+  }
   return {
-    showFuriganaByDefault:
-      typeof raw?.showFuriganaByDefault === 'boolean'
-        ? raw.showFuriganaByDefault
-        : DEFAULT_SETTINGS.showFuriganaByDefault,
-    openOnItemPage:
-      typeof raw?.openOnItemPage === 'boolean'
-        ? raw.openOnItemPage
-        : DEFAULT_SETTINGS.openOnItemPage,
-    openInReviews:
-      typeof raw?.openInReviews === 'boolean'
-        ? raw.openInReviews
-        : DEFAULT_SETTINGS.openInReviews,
-    openInLessons:
-      typeof raw?.openInLessons === 'boolean'
-        ? raw.openInLessons
-        : DEFAULT_SETTINGS.openInLessons,
-    enabledWordTypes: normalizeEnabledWordTypes(raw?.enabledWordTypes),
+    showFuriganaByDefault: bool(
+      raw?.showFuriganaByDefault,
+      DEFAULT_SETTINGS.showFuriganaByDefault,
+    ),
+    openOnItemPage: bool(raw?.openOnItemPage, DEFAULT_SETTINGS.openOnItemPage),
+    openInReviews: bool(raw?.openInReviews, DEFAULT_SETTINGS.openInReviews),
+    openInLessons: bool(raw?.openInLessons, DEFAULT_SETTINGS.openInLessons),
+    enabledWordTypes,
   };
 }
 
 function hasChanged(a: Settings, b: Settings): boolean {
-  if (
+  return (
     a.showFuriganaByDefault !== b.showFuriganaByDefault ||
     a.openOnItemPage !== b.openOnItemPage ||
     a.openInReviews !== b.openInReviews ||
-    a.openInLessons !== b.openInLessons
-  ) {
-    return true;
-  }
-  return WORD_TYPE_KEYS.some(
-    (key) => a.enabledWordTypes[key] !== b.enabledWordTypes[key],
+    a.openInLessons !== b.openInLessons ||
+    WORD_TYPES.some(
+      ([key]) => a.enabledWordTypes[key] !== b.enabledWordTypes[key],
+    )
   );
 }
 
@@ -138,15 +121,24 @@ export function initSettings(
   onChange?: (settings: Settings) => void,
 ): Promise<Settings> {
   const framework = globalThis.wkof;
-  if (!framework) {
-    return Promise.resolve(currentSettings);
-  }
+  if (!framework) return Promise.resolve(currentSettings);
+
+  const wordTypeFields = Object.fromEntries(
+    WORD_TYPES.map(([key, label]): [WordTypeKey, WkofCheckboxItem] => [
+      key,
+      {
+        type: 'checkbox',
+        label,
+        path: `@enabledWordTypes.${key}`,
+        default: DEFAULT_SETTINGS.enabledWordTypes[key],
+      },
+    ]),
+  );
 
   const openDialog = (): void => {
-    const existing = framework.settings[SCRIPT_ID] as
-      | Partial<Settings>
-      | undefined;
-    framework.settings[SCRIPT_ID] = normalizeSettings(existing);
+    framework.settings[SCRIPT_ID] = normalizeSettings(
+      framework.settings[SCRIPT_ID] as Partial<Settings> | undefined,
+    );
 
     const dialog = new framework.Settings<Settings>({
       script_id: SCRIPT_ID,
@@ -181,50 +173,7 @@ export function initSettings(
         wordTypesGroup: {
           type: 'group',
           label: 'Word types',
-          content: {
-            ichidanVerb: {
-              type: 'checkbox',
-              label: WordClass.IchidanVerb,
-              path: '@enabledWordTypes.ichidanVerb',
-              default: DEFAULT_SETTINGS.enabledWordTypes.ichidanVerb,
-            },
-            godanVerb: {
-              type: 'checkbox',
-              label: WordClass.GodanVerb,
-              path: '@enabledWordTypes.godanVerb',
-              default: DEFAULT_SETTINGS.enabledWordTypes.godanVerb,
-            },
-            irregularVerb: {
-              type: 'checkbox',
-              label: WordClass.IrregularVerb,
-              path: '@enabledWordTypes.irregularVerb',
-              default: DEFAULT_SETTINGS.enabledWordTypes.irregularVerb,
-            },
-            iAdjective: {
-              type: 'checkbox',
-              label: WordClass.IAdjective,
-              path: '@enabledWordTypes.iAdjective',
-              default: DEFAULT_SETTINGS.enabledWordTypes.iAdjective,
-            },
-            naAdjective: {
-              type: 'checkbox',
-              label: WordClass.NaAdjective,
-              path: '@enabledWordTypes.naAdjective',
-              default: DEFAULT_SETTINGS.enabledWordTypes.naAdjective,
-            },
-            noAdjective: {
-              type: 'checkbox',
-              label: WordClass.NoAdjective,
-              path: '@enabledWordTypes.noAdjective',
-              default: DEFAULT_SETTINGS.enabledWordTypes.noAdjective,
-            },
-            noun: {
-              type: 'checkbox',
-              label: WordClass.Noun,
-              path: '@enabledWordTypes.noun',
-              default: DEFAULT_SETTINGS.enabledWordTypes.noun,
-            },
-          },
+          content: wordTypeFields,
         },
         resetDefaults: {
           type: 'button',
@@ -277,10 +226,13 @@ export function initSettings(
   void framework
     .ready('Menu,Settings')
     .then(() => {
-      insertMenuLink();
-      if (!menuListenerAttached && typeof document !== 'undefined') {
+      if (!menuListenerAttached) {
         menuListenerAttached = true;
-        document.addEventListener('turbo:load', insertMenuLink);
+        if (typeof framework.on_pageload === 'function') {
+          framework.on_pageload('*', insertMenuLink);
+        } else {
+          insertMenuLink();
+        }
       }
     })
     .catch(() => {});
