@@ -1,6 +1,6 @@
 import { ensureStyles, renderConjugationGroup } from './ui/renderGroup';
 import { initLessons, syncLessonTab } from './wk/lessons';
-import { getSettings, initSettings, isOpenByDefault } from './wk/settings';
+import { getDisplayMode, getSettings, initSettings } from './wk/settings';
 import type { WkItemInfoState } from './wk/wkItemInfo';
 
 function renderConjugations(state: WkItemInfoState): HTMLElement | null {
@@ -8,11 +8,14 @@ function renderConjugations(state: WkItemInfoState): HTMLElement | null {
   if (!word || !state.partOfSpeech) return null;
 
   const settings = getSettings();
+  const mode = getDisplayMode(state.on, settings);
+  if (mode === 'hidden') return null;
+
   return renderConjugationGroup({
     word,
     partOfSpeech: state.partOfSpeech,
     reading: state.reading?.[0],
-    openByDefault: isOpenByDefault(state.on, settings),
+    openByDefault: mode === 'expanded',
     settings,
   });
 }

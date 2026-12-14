@@ -5,6 +5,8 @@ import type { WkofCheckboxItem } from './wkof';
 const SCRIPT_ID = 'wanikani_katsuyou';
 const SCRIPT_TITLE = 'WaniKani Katsuyou';
 
+export type DisplayMode = 'expanded' | 'collapsed' | 'hidden';
+
 export type WordTypeKey =
   | 'ichidanVerb'
   | 'godanVerb'
@@ -18,11 +20,17 @@ export type EnabledWordTypes = Record<WordTypeKey, boolean>;
 
 export interface Settings {
   showFuriganaByDefault: boolean;
-  openOnItemPage: boolean;
-  openInReviews: boolean;
-  openInLessons: boolean;
+  itemPageDisplay: DisplayMode;
+  reviewDisplay: DisplayMode;
+  lessonDisplay: DisplayMode;
   enabledWordTypes: EnabledWordTypes;
 }
+
+const DISPLAY_MODE_LABELS: Record<DisplayMode, string> = {
+  expanded: 'Expanded',
+  collapsed: 'Collapsed',
+  hidden: 'Hidden',
+};
 
 const WORD_TYPES: Array<[WordTypeKey, WordClass]> = [
   ['ichidanVerb', WordClass.IchidanVerb],
@@ -40,9 +48,9 @@ const WORD_CLASS_KEY = Object.fromEntries(
 
 export const DEFAULT_SETTINGS: Settings = {
   showFuriganaByDefault: false,
-  openOnItemPage: true,
-  openInReviews: false,
-  openInLessons: true,
+  itemPageDisplay: 'expanded',
+  reviewDisplay: 'collapsed',
+  lessonDisplay: 'expanded',
   enabledWordTypes: {
     ichidanVerb: true,
     godanVerb: true,
@@ -68,6 +76,12 @@ function bool(value: unknown, fallback: boolean): boolean {
   return typeof value === 'boolean' ? value : fallback;
 }
 
+function displayMode(value: unknown, fallback: DisplayMode): DisplayMode {
+  return value === 'expanded' || value === 'collapsed' || value === 'hidden'
+    ? value
+    : fallback;
+}
+
 function normalizeSettings(raw?: Partial<Settings>): Settings {
   const enabledWordTypes = { ...DEFAULT_SETTINGS.enabledWordTypes };
   for (const [key] of WORD_TYPES) {
@@ -81,9 +95,18 @@ function normalizeSettings(raw?: Partial<Settings>): Settings {
       raw?.showFuriganaByDefault,
       DEFAULT_SETTINGS.showFuriganaByDefault,
     ),
-    openOnItemPage: bool(raw?.openOnItemPage, DEFAULT_SETTINGS.openOnItemPage),
-    openInReviews: bool(raw?.openInReviews, DEFAULT_SETTINGS.openInReviews),
-    openInLessons: bool(raw?.openInLessons, DEFAULT_SETTINGS.openInLessons),
+    itemPageDisplay: displayMode(
+      raw?.itemPageDisplay,
+      DEFAULT_SETTINGS.itemPageDisplay,
+    ),
+    reviewDisplay: displayMode(
+      raw?.reviewDisplay,
+      DEFAULT_SETTINGS.reviewDisplay,
+    ),
+    lessonDisplay: displayMode(
+      raw?.lessonDisplay,
+      DEFAULT_SETTINGS.lessonDisplay,
+    ),
     enabledWordTypes,
   };
 }
@@ -91,9 +114,9 @@ function normalizeSettings(raw?: Partial<Settings>): Settings {
 function hasChanged(a: Settings, b: Settings): boolean {
   return (
     a.showFuriganaByDefault !== b.showFuriganaByDefault ||
-    a.openOnItemPage !== b.openOnItemPage ||
-    a.openInReviews !== b.openInReviews ||
-    a.openInLessons !== b.openInLessons ||
+    a.itemPageDisplay !== b.itemPageDisplay ||
+    a.reviewDisplay !== b.reviewDisplay ||
+    a.lessonDisplay !== b.lessonDisplay ||
     WORD_TYPES.some(
       ([key]) => a.enabledWordTypes[key] !== b.enabledWordTypes[key],
     )
@@ -104,10 +127,13 @@ export function getSettings(): Settings {
   return currentSettings;
 }
 
-export function isOpenByDefault(page: WkPageType, settings: Settings): boolean {
-  if (page === 'itemPage') return settings.openOnItemPage;
-  if (page === 'lesson') return settings.openInLessons;
-  return settings.openInReviews;
+export function getDisplayMode(
+  page: WkPageType,
+  settings: Settings,
+): DisplayMode {
+  if (page === 'itemPage') return settings.itemPageDisplay;
+  if (page === 'lesson') return settings.lessonDisplay;
+  return settings.reviewDisplay;
 }
 
 export function isWordClassEnabled(
@@ -153,20 +179,23 @@ export function initSettings(
               label: 'Show furigana by default',
               default: DEFAULT_SETTINGS.showFuriganaByDefault,
             },
-            openOnItemPage: {
-              type: 'checkbox',
-              label: 'Expand tables on Item Pages',
-              default: DEFAULT_SETTINGS.openOnItemPage,
+            itemPageDisplay: {
+              type: 'dropdown',
+              label: 'Item Pages',
+              content: DISPLAY_MODE_LABELS,
+              default: DEFAULT_SETTINGS.itemPageDisplay,
             },
-            openInReviews: {
-              type: 'checkbox',
-              label: 'Expand tables in Reviews, Quizzes & Extra Study',
-              default: DEFAULT_SETTINGS.openInReviews,
+            reviewDisplay: {
+              type: 'dropdown',
+              label: 'Reviews, Quizzes & Extra Study',
+              content: DISPLAY_MODE_LABELS,
+              default: DEFAULT_SETTINGS.reviewDisplay,
             },
-            openInLessons: {
-              type: 'checkbox',
-              label: 'Expand tables in Lessons',
-              default: DEFAULT_SETTINGS.openInLessons,
+            lessonDisplay: {
+              type: 'dropdown',
+              label: 'Lessons',
+              content: DISPLAY_MODE_LABELS,
+              default: DEFAULT_SETTINGS.lessonDisplay,
             },
           },
         },

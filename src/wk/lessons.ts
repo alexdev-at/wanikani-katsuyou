@@ -1,5 +1,5 @@
 import { renderConjugationGroup } from '../ui/renderGroup';
-import { getSettings, isOpenByDefault } from './settings';
+import { getDisplayMode, getSettings } from './settings';
 
 const SLIDE_ID = 'conjugations';
 const SLIDE_HASH = `#${SLIDE_ID}`;
@@ -120,14 +120,15 @@ export function syncLessonTab(root: ParentNode = document): void {
   const slidesRoot = root.querySelector<HTMLElement>(SLIDES_SELECTOR);
   if (!slidesRoot) return;
 
-  const subject = parseLessonSubject(root);
   const settings = getSettings();
+  const mode = getDisplayMode('lesson', settings);
+  const subject = mode === 'hidden' ? null : parseLessonSubject(root);
   const group = subject
     ? renderConjugationGroup({
         word: subject.characters,
         partOfSpeech: subject.partOfSpeech,
         reading: subject.reading,
-        openByDefault: isOpenByDefault('lesson', settings),
+        openByDefault: mode === 'expanded',
         settings,
       })
     : null;

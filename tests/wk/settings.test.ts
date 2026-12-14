@@ -74,20 +74,20 @@ describe('settings', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('maps each page type to the corresponding default-open flag', async () => {
-    const { DEFAULT_SETTINGS, isOpenByDefault } = await loadModule();
+  it('maps each page type to its configured display mode', async () => {
+    const { DEFAULT_SETTINGS, getDisplayMode } = await loadModule();
     const settings: Settings = {
       ...DEFAULT_SETTINGS,
-      openOnItemPage: true,
-      openInReviews: false,
-      openInLessons: true,
+      itemPageDisplay: 'hidden',
+      reviewDisplay: 'expanded',
+      lessonDisplay: 'collapsed',
     };
 
-    expect(isOpenByDefault('itemPage', settings)).toBe(true);
-    expect(isOpenByDefault('lesson', settings)).toBe(true);
-    expect(isOpenByDefault('review', settings)).toBe(false);
-    expect(isOpenByDefault('lessonQuiz', settings)).toBe(false);
-    expect(isOpenByDefault('extraStudy', settings)).toBe(false);
+    expect(getDisplayMode('itemPage', settings)).toBe('hidden');
+    expect(getDisplayMode('lesson', settings)).toBe('collapsed');
+    expect(getDisplayMode('review', settings)).toBe('expanded');
+    expect(getDisplayMode('lessonQuiz', settings)).toBe('expanded');
+    expect(getDisplayMode('extraStudy', settings)).toBe('expanded');
   });
 
   it('checks enabled word classes against enabledWordTypes', async () => {
@@ -110,10 +110,12 @@ describe('settings', () => {
     expect(isWordClassEnabled(WordClass.Noun, settings)).toBe(false);
   });
 
-  it('loads saved settings from wkof and merges partial word types with defaults', async () => {
+  it('loads saved settings from wkof and normalizes invalid or partial values', async () => {
     const { mock } = createMockWkof({
       showFuriganaByDefault: true,
-      openInReviews: true,
+      itemPageDisplay: 'hidden',
+      reviewDisplay: 'invalid-value',
+      lessonDisplay: 'collapsed',
       enabledWordTypes: { noun: false },
     });
     vi.stubGlobal('wkof', mock);
@@ -130,9 +132,9 @@ describe('settings', () => {
     );
     expect(loaded).toEqual({
       showFuriganaByDefault: true,
-      openOnItemPage: true,
-      openInReviews: true,
-      openInLessons: true,
+      itemPageDisplay: 'hidden',
+      reviewDisplay: 'collapsed',
+      lessonDisplay: 'collapsed',
       enabledWordTypes: {
         ichidanVerb: true,
         godanVerb: true,
@@ -173,6 +175,11 @@ describe('settings', () => {
     const wordTypesGroup = dialogConfig?.content?.wordTypesGroup;
     expect(displayGroup?.type).toBe('group');
     expect(wordTypesGroup?.type).toBe('group');
+    if (displayGroup?.type === 'group') {
+      expect(displayGroup.content.itemPageDisplay?.type).toBe('dropdown');
+      expect(displayGroup.content.reviewDisplay?.type).toBe('dropdown');
+      expect(displayGroup.content.lessonDisplay?.type).toBe('dropdown');
+    }
     if (wordTypesGroup?.type === 'group') {
       expect(wordTypesGroup.content.noun?.type).toBe('checkbox');
       if (wordTypesGroup.content.noun?.type === 'checkbox') {
@@ -182,12 +189,14 @@ describe('settings', () => {
 
     dialogConfig?.on_save?.({
       ...DEFAULT_SETTINGS,
+      lessonDisplay: 'hidden',
       enabledWordTypes: {
         ...DEFAULT_SETTINGS.enabledWordTypes,
         noun: false,
       },
     });
 
+    expect(getSettings().lessonDisplay).toBe('hidden');
     expect(getSettings().enabledWordTypes.noun).toBe(false);
     expect(DEFAULT_SETTINGS.enabledWordTypes.noun).toBe(true);
     expect(onChange).toHaveBeenCalledTimes(1);
@@ -199,9 +208,9 @@ describe('settings', () => {
   it('resets dialog values to defaults and refreshes the dialog on click', async () => {
     const { mock, refresh, getMenuConfig, getDialogConfig } = createMockWkof({
       showFuriganaByDefault: true,
-      openOnItemPage: false,
-      openInReviews: true,
-      openInLessons: false,
+      itemPageDisplay: 'hidden',
+      reviewDisplay: 'expanded',
+      lessonDisplay: 'hidden',
       enabledWordTypes: { noun: false, ichidanVerb: false },
     });
     vi.stubGlobal('wkof', mock);
