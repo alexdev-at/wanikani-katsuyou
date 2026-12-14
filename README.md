@@ -3,7 +3,7 @@
 Built-in conjugation tables for WaniKani.
 
 ## Prerequisites
-- [WaniKani Open Framework](https://greasyfork.org/de/scripts/38582-wanikani-open-framework) ([GitHub](https://github.com/rfindley/wanikani-open-framework)) [OPTIONAL] 
+- [WaniKani Open Framework](https://greasyfork.org/en/scripts/38582-wanikani-open-framework) ([GitHub](https://github.com/rfindley/wanikani-open-framework)) [OPTIONAL] 
     - Adds support for script settings. If not installed, WaniKani Katsuyou will assume default settings for all options, which might not suit your needs. I recommend installing it, but it's not mandatory
 
 
