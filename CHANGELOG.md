@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.1.3...wanikani-katsuyou-v0.2.0) (2026-12-14)
+
+
+### Features
+
+* add optional wanikani open framework support with settings ([2f7da2b](https://github.com/alexdev-at/wanikani-katsuyou/commit/2f7da2bc8ef59e85fe87954d501f662decd6bb0a))
+* **ui:** implement custom lesson injector that provides the tables during lessons ([ff7c7bf](https://github.com/alexdev-at/wanikani-katsuyou/commit/ff7c7bf1283a0070bf5dd7ba2341c0c5161e4417))
+
+
+### Bug Fixes
+
+* **ui:** adjust settings to properly allow the states "expanded, collapsed, hidden" ([93d3e73](https://github.com/alexdev-at/wanikani-katsuyou/commit/93d3e731a55fc2789a26f0fdc371725e787d6ab3))
+
 ## [0.1.3](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.1.2...wanikani-katsuyou-v0.1.3) (2026-12-13)
 
 
