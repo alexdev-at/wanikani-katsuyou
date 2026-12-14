@@ -2,6 +2,12 @@ import styles from './ui/styles.css?inline';
 import { Engine, WordClass } from './engine/engine';
 import { renderTable } from './ui/renderTable';
 import { classify } from './wk/classify';
+import {
+  getSettings,
+  initSettings,
+  isOpenByDefault,
+  isWordClassEnabled,
+} from './wk/settings';
 import type { WkItemInfoState } from './wk/wkItemInfo';
 
 const STYLE_ID = 'wk-katsuyou-styles';
@@ -21,11 +27,14 @@ function createWkIcon(name: string): Element {
   return template.content.firstElementChild as Element;
 }
 
-function createFuriganaToggle(container: HTMLElement): HTMLButtonElement {
+function createFuriganaToggle(
+  container: HTMLElement,
+  initialVisible: boolean,
+): HTMLButtonElement {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'wk-button wk-button--frameless wk-katsuyou__toggle';
-  button.setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-pressed', String(initialVisible));
 
   const content = document.createElement('span');
   content.className = 'wk-button__content';
@@ -36,7 +45,7 @@ function createFuriganaToggle(container: HTMLElement): HTMLButtonElement {
 
   const text = document.createElement('span');
   text.className = 'wk-button__text';
-  text.textContent = 'Show Furigana';
+  text.textContent = initialVisible ? 'Hide Furigana' : 'Show Furigana';
 
   content.appendChild(icon);
   content.appendChild(text);
@@ -57,14 +66,17 @@ function renderConjugations(state: WkItemInfoState): HTMLElement | null {
   const word = state.characters;
   if (!word || !state.partOfSpeech) return null;
 
-  const classes = classify(word, state.partOfSpeech);
+  const settings = getSettings();
+  const classes = classify(word, state.partOfSpeech).filter((wordClass) =>
+    isWordClassEnabled(wordClass, settings),
+  );
   if (classes.length === 0) return null;
 
   const container = document.createElement('div');
   container.className = 'wk-katsuyou-group';
-  container.dataset.furigana = 'false';
+  container.dataset.furigana = String(settings.showFuriganaByDefault);
 
-  const openByDefault = state.on === 'itemPage' || state.on === 'lesson';
+  const openByDefault = isOpenByDefault(state.on, settings);
   const primaryReading = state.reading?.[0];
   const hasFurigana = Boolean(primaryReading && primaryReading !== word);
   const tables: HTMLElement[] = [];
@@ -99,7 +111,9 @@ function renderConjugations(state: WkItemInfoState): HTMLElement | null {
   if (tables.length === 0) return null;
 
   if (hasFurigana) {
-    container.appendChild(createFuriganaToggle(container));
+    container.appendChild(
+      createFuriganaToggle(container, settings.showFuriganaByDefault),
+    );
   }
   for (const table of tables) {
     container.appendChild(table);
@@ -115,11 +129,17 @@ function init(): void {
   }
 
   ensureStyles();
-  wkItemInfo
+  const handle = wkItemInfo
     .on('itemPage,lesson,lessonQuiz,review,extraStudy')
     .forType('vocabulary,kanaVocabulary')
     .under('meaning,reading')
     .append('Conjugations', renderConjugations);
+
+  void initSettings(() => {
+    if (wkItemInfo.currentState.on) {
+      handle?.renew();
+    }
+  });
 }
 
 init();
