@@ -12,7 +12,12 @@ const POS_MAP: Record<string, WordClass> = {
   'independent noun': WordClass.Noun,
 };
 
+const BOUND_AFFIX = /^[〜～~]|[〜～~]$/;
+
 export function classify(word: string, partOfSpeech: string[]): WordClass[] {
+  const trimmed = word.trim();
+  if (!trimmed || BOUND_AFFIX.test(trimmed)) return [];
+
   const pos = partOfSpeech.map((p) => p.toLowerCase());
   const classes = new Set<WordClass>();
 
@@ -27,23 +32,23 @@ export function classify(word: string, partOfSpeech: string[]): WordClass[] {
   const hasExplicitVerbClass =
     pos.includes('godan verb') || pos.includes('ichidan verb');
 
-  if (word === 'ある' || word === '有る' || word === '在る') {
+  if (trimmed === 'ある' || trimmed === '有る' || trimmed === '在る') {
     classes.delete(WordClass.GodanVerb);
     classes.add(WordClass.IrregularVerb);
   } else if (
-    (word.endsWith('来る') && word !== '出来る') ||
+    (trimmed.endsWith('来る') && trimmed !== '出来る') ||
     (hasTrueVerb &&
       !hasExplicitVerbClass &&
-      (word === 'くる' ||
-        word.endsWith('てくる') ||
-        word.endsWith('でくる') ||
-        (word.endsWith('ずる') && word.length > 2)))
+      (trimmed === 'くる' ||
+        trimmed.endsWith('てくる') ||
+        trimmed.endsWith('でくる') ||
+        (trimmed.endsWith('ずる') && trimmed.length > 2)))
   ) {
     classes.add(WordClass.IrregularVerb);
   }
 
-  if (!word.endsWith('る')) classes.delete(WordClass.IchidanVerb);
-  if (!word.endsWith('い')) classes.delete(WordClass.IAdjective);
+  if (!trimmed.endsWith('る')) classes.delete(WordClass.IchidanVerb);
+  if (!trimmed.endsWith('い')) classes.delete(WordClass.IAdjective);
 
   return [...classes];
 }

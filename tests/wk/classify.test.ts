@@ -46,4 +46,12 @@ describe('classify', () => {
     expect(classify('大きい', ['い Adjective'])).toEqual([WordClass.IAdjective]);
     expect(classify('静か', ['い Adjective'])).toEqual([]);
   });
+
+  it('skips bound affixes starting or ending with wave dash or tilde', () => {
+    expect(classify('〜円', ['noun', 'suffix'])).toEqual([]);
+    expect(classify('〜県', ['noun', 'suffix'])).toEqual([]);
+    expect(classify('〜的', ['suffix', 'な adjective'])).toEqual([]);
+    expect(classify('不〜', ['prefix', 'noun'])).toEqual([]);
+    expect(classify('愛', ['noun', 'suffix'])).toEqual([WordClass.Noun]);
+  });
 });

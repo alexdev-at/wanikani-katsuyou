@@ -57,6 +57,20 @@ describe('alignFurigana', () => {
     ]);
   });
 
+  it('aligns counter kanji containing ヶ, ヵ, or 〆', () => {
+    expect(
+      alignFurigana('一ヶ月ではありませんでした', 'いっかげつではありませんでした'),
+    ).toEqual([
+      { text: '一ヶ月', reading: 'いっかげつ' },
+      { text: 'ではありませんでした', reading: null },
+    ]);
+
+    expect(alignFurigana('一ヵ月だ', 'いっかげつだ')).toEqual([
+      { text: '一ヵ月', reading: 'いっかげつ' },
+      { text: 'だ', reading: null },
+    ]);
+  });
+
   it('returns plain text when there is no kanji or no reading', () => {
     expect(alignFurigana('かわいい', 'かわいい')).toEqual([
       { text: 'かわいい', reading: null },

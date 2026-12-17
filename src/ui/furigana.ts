@@ -3,11 +3,11 @@ export interface RubySegment {
   reading: string | null;
 }
 
-const KANJI = /[\u4E00-\u9FFF\u3400-\u4DBF々]/;
-const KANJI_SPLIT = /([\u4E00-\u9FFF\u3400-\u4DBF々]+)/;
+const KANJI = /[\u4E00-\u9FFF\u3400-\u4DBF々ヶヵ〆]/;
+const KANJI_SPLIT = /([\u4E00-\u9FFF\u3400-\u4DBF々ヶヵ〆]+)/;
 
 const toHiragana = (s: string) =>
-  s.replace(/[\u30A1-\u30F6]/g, (c) =>
+  s.replace(/[\u30A1-\u30F4]/g, (c) =>
     String.fromCharCode(c.charCodeAt(0) - 0x60),
   );
 
