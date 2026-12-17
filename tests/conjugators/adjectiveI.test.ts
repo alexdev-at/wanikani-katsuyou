@@ -93,6 +93,32 @@ describe('IAdjectiveConjugator', () => {
     });
   });
 
+  it('omits double-negative forms for ない and 無い while keeping other -ない adjectives intact', () => {
+    expect(conjugator.conjugate('ない')).toEqual([
+      { form: ConjugationForm.NonPast, plain: 'ない', formal: 'ないです' },
+      { form: ConjugationForm.Negative, plain: null, formal: null },
+      { form: ConjugationForm.Past, plain: 'なかった', formal: 'なかったです' },
+      { form: ConjugationForm.PastNegative, plain: null, formal: null },
+      { form: ConjugationForm.Te, plain: 'なくて', formal: null },
+      { form: ConjugationForm.NegativeTe, plain: null, formal: null },
+      { form: ConjugationForm.Provisional, plain: 'なければ', formal: null },
+      { form: ConjugationForm.Conditional, plain: 'なかったら', formal: null },
+      { form: ConjugationForm.Adverbial, plain: 'なく', formal: null },
+    ]);
+
+    expect(conjugator.conjugate('無い')).toContainEqual({
+      form: ConjugationForm.Negative,
+      plain: null,
+      formal: null,
+    });
+
+    expect(conjugator.conjugate('少ない')).toContainEqual({
+      form: ConjugationForm.Negative,
+      plain: '少なくない',
+      formal: '少なくないです',
+    });
+  });
+
   it('returns empty array for blank or invalid endings', () => {
     expect(conjugator.conjugate('')).toEqual([]);
     expect(conjugator.conjugate('い')).toEqual([]);
