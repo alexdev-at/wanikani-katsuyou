@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.2.0...wanikani-katsuyou-v0.2.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **engine:** handle nai edjecase ([acc4b41](https://github.com/alexdev-at/wanikani-katsuyou/commit/acc4b41e18a7ab599df7b74c85ba590c5f87cd5c))
+* **engine:** handle special characters properly ([08fa9ac](https://github.com/alexdev-at/wanikani-katsuyou/commit/08fa9ac9d713e8f0ae7590110401073810b2dd4b))
+
 ## [0.2.0](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.1.3...wanikani-katsuyou-v0.2.0) (2026-12-14)
 
 
