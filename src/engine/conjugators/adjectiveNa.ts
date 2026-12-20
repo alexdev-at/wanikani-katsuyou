@@ -6,10 +6,20 @@ export class NaAdjectiveConjugator extends NounConjugator {
     const trimmed = word.trim();
     if (!trimmed) return [];
 
+    const isOnaji = trimmed === '同じ' || trimmed === 'おなじ';
+
     return [
       ...super.conjugate(trimmed),
-      { form: ConjugationForm.Modifier, plain: `${trimmed}な`, formal: null },
-      { form: ConjugationForm.Adverbial, plain: `${trimmed}に`, formal: null },
+      {
+        form: ConjugationForm.Modifier,
+        plain: isOnaji ? trimmed : `${trimmed}な`,
+        formal: null,
+      },
+      {
+        form: ConjugationForm.Adverbial,
+        plain: isOnaji ? `${trimmed}く` : `${trimmed}に`,
+        formal: null,
+      },
     ];
   }
 }

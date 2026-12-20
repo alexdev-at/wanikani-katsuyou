@@ -35,11 +35,32 @@ describe('IrregularVerbConjugator', () => {
     });
   });
 
-  it('handles 1-kanji する verb potentials without できる', () => {
-    expect(conjugator.conjugate('愛する')).toContainEqual({
+  it('handles 1-kanji する verb potentials and 愛する negatives', () => {
+    const aisuru = conjugator.conjugate('愛する');
+    expect(aisuru).toContainEqual({
+      form: ConjugationForm.Negative,
+      plain: '愛さない',
+      formal: '愛しません',
+    });
+    expect(aisuru).toContainEqual({
+      form: ConjugationForm.PastNegative,
+      plain: '愛さなかった',
+      formal: '愛しませんでした',
+    });
+    expect(aisuru).toContainEqual({
+      form: ConjugationForm.NegativeTe,
+      plain: '愛さないで',
+      formal: null,
+    });
+    expect(aisuru).toContainEqual({
       form: ConjugationForm.Potential,
       plain: '愛せる',
       formal: '愛せます',
+    });
+    expect(conjugator.conjugate('達する')).toContainEqual({
+      form: ConjugationForm.Negative,
+      plain: '達しない',
+      formal: '達しません',
     });
     expect(conjugator.conjugate('達する')).toContainEqual({
       form: ConjugationForm.Potential,

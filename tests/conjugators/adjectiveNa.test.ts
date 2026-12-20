@@ -33,6 +33,31 @@ describe('NaAdjectiveConjugator', () => {
     ]);
   });
 
+  it('conjugates irregular 同じ and おなじ without な and with adverbial く', () => {
+    expect(conjugator.conjugate('同じ')).toEqual([
+      { form: ConjugationForm.NonPast, plain: '同じだ', formal: '同じです' },
+      { form: ConjugationForm.Negative, plain: '同じじゃない', formal: '同じではありません' },
+      { form: ConjugationForm.Past, plain: '同じだった', formal: '同じでした' },
+      { form: ConjugationForm.PastNegative, plain: '同じじゃなかった', formal: '同じではありませんでした' },
+      { form: ConjugationForm.Te, plain: '同じで', formal: null },
+      { form: ConjugationForm.NegativeTe, plain: '同じじゃなくて', formal: null },
+      { form: ConjugationForm.Conditional, plain: '同じなら', formal: null },
+      { form: ConjugationForm.Modifier, plain: '同じ', formal: null },
+      { form: ConjugationForm.Adverbial, plain: '同じく', formal: null },
+    ]);
+
+    expect(conjugator.conjugate('おなじ')).toContainEqual({
+      form: ConjugationForm.Modifier,
+      plain: 'おなじ',
+      formal: null,
+    });
+    expect(conjugator.conjugate('おなじ')).toContainEqual({
+      form: ConjugationForm.Adverbial,
+      plain: 'おなじく',
+      formal: null,
+    });
+  });
+
   it('returns empty array for blank input', () => {
     expect(conjugator.conjugate('')).toEqual([]);
     expect(conjugator.conjugate('   ')).toEqual([]);

@@ -29,24 +29,26 @@ export class IrregularVerbConjugator implements Conjugator {
 
   private conjugateSuru(prefix: string, hasSuruSuffix: boolean): Conjugation[] {
     const isSingleCharSuru = hasSuruSuffix && prefix.length === 1;
+    const isAisuru = hasSuruSuffix && prefix === '愛';
+    const negativeStem = isAisuru ? 'さ' : 'し';
     const potentialPlain = isSingleCharSuru
-      ? prefix === '愛'
+      ? isAisuru
         ? `${prefix}せる`
         : `${prefix}せられる`
       : `${prefix}できる`;
     const potentialFormal = isSingleCharSuru
-      ? prefix === '愛'
+      ? isAisuru
         ? `${prefix}せます`
         : `${prefix}せられます`
       : `${prefix}できます`;
 
     return [
       { form: ConjugationForm.NonPast, plain: `${prefix}する`, formal: `${prefix}します` },
-      { form: ConjugationForm.Negative, plain: `${prefix}しない`, formal: `${prefix}しません` },
+      { form: ConjugationForm.Negative, plain: `${prefix}${negativeStem}ない`, formal: `${prefix}しません` },
       { form: ConjugationForm.Past, plain: `${prefix}した`, formal: `${prefix}しました` },
-      { form: ConjugationForm.PastNegative, plain: `${prefix}しなかった`, formal: `${prefix}しませんでした` },
+      { form: ConjugationForm.PastNegative, plain: `${prefix}${negativeStem}なかった`, formal: `${prefix}しませんでした` },
       { form: ConjugationForm.Te, plain: `${prefix}して`, formal: null },
-      { form: ConjugationForm.NegativeTe, plain: `${prefix}しないで`, formal: null },
+      { form: ConjugationForm.NegativeTe, plain: `${prefix}${negativeStem}ないで`, formal: null },
       { form: ConjugationForm.Potential, plain: potentialPlain, formal: potentialFormal },
       { form: ConjugationForm.Passive, plain: `${prefix}される`, formal: `${prefix}されます` },
       { form: ConjugationForm.Causative, plain: `${prefix}させる`, formal: `${prefix}させます` },
