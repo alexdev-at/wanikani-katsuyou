@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.2.1...wanikani-katsuyou-v0.2.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **engine:** hardcode specific onaji edgecase and aisuru godan shift ([faf6682](https://github.com/alexdev-at/wanikani-katsuyou/commit/faf6682bcbfcdae3e5b3b6bb26e6ead856d5e226))
+
 ## [0.2.1](https://github.com/alexdev-at/wanikani-katsuyou/compare/wanikani-katsuyou-v0.2.0...wanikani-katsuyou-v0.2.1) (2026-12-17)
 
 
